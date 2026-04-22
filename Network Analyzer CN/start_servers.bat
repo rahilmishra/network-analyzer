@@ -1,0 +1,30 @@
+@echo off
+echo Starting Network Analyzer...
+echo.
+
+echo Activating virtual environment...
+call .\.venv\Scripts\activate.bat
+if %errorlevel% neq 0 (
+    echo Failed to activate virtual environment
+    pause
+    exit /b 1
+)
+
+echo.
+echo Starting backend server on port 8003...
+start "Backend Server" cmd /k "python backend.py"
+
+echo Waiting 3 seconds for backend to start...
+timeout /t 3 /nobreak > nul
+
+echo.
+echo Starting frontend server on port 8002...
+start "Frontend Server" cmd /k "python -m http.server 8002"
+
+echo.
+echo Servers started!
+echo - Backend: http://localhost:8003
+echo - Frontend: http://localhost:8002
+echo.
+echo Press any key to close this window...
+pause > nul
